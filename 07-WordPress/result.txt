@@ -1,0 +1,21 @@
+Success: Activated 1 of 1 plugins.
+ID	post_type	post_title	post_parent
+25	post	Открытая тренировка	0
+27	post	Обмен маршрутами	0
+29	post	Встреча с тренером	0
+10	page	Знакомство со скалодромом	0
+13	page	Тренировки	0
+16	page	Расписание	13
+19	post	Читаем трассу	0
+21	post	Перенос веса	0
+23	post	Дневник попыток	0
+name	count
+Встречи	3
+Техника	3
+      1 <img
+      1 <table
+      1 <video
+      2 su-note
+      7 su-spoiler
+      1 sub-menu
+      8 wpcf7-form

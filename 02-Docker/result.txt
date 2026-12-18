@@ -1,0 +1,60 @@
+1. Redis
+NAME        DESCRIPTION                            STARS     OFFICIAL
+mcp/redis   Access to Redis database operations.   14        
+c6572ef6634e03541628be23636d303239aa639653c7048a6983a3fa5beb9573
+CONTAINER ID   IMAGE            COMMAND                  CREATED        STATUS                  PORTS                       NAMES
+c6572ef6634e   redis:7-alpine   "docker-entrypoint.s…"   1 second ago   Up Less than a second   127.0.0.1:32770->6379/tcp   climb-lab-5017-db
+running
+1:M 17 Dec 2026 22:08:59.779 * Server initialized
+1:M 17 Dec 2026 22:08:59.779 * Ready to accept connections tcp
+PONG
+2–3. Nginx и Apache
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+5a3029ce81c4   2 minutes ago   /bin/sh -c #(nop)  CMD ["nginx" "-g" "daemon…   0B        
+cf2b9932486c   2 minutes ago   /bin/sh -c #(nop)  EXPOSE 80                    0B        
+2d300a7b4682   2 minutes ago   /bin/sh -c #(nop) COPY file:1bb5589e83ea4d94…   24.6kB    
+25a0ee122bb0   8 days ago      RUN /bin/sh -c set -x     && apkArch="$(cat …   52.3MB    buildkit.dockerfile.v0
+<missing>      8 days ago      ENV ACME_VERSION=0.4.2                          0B        buildkit.dockerfile.v0
+e573d35d7979e5b2fedaecaec847977e0029a059c479a196b83a8e9a52e3a19f
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Клуб «Вертикаль»</title>
+<style>body{max-width:640px;margin:12vh auto;font:20px/1.5 system-ui;color:#172532}h1{color:#1b6658}</style>
+<h1>Клуб «Вертикаль»</h1><h2>Скалодром</h2><p>Разминка и Трасса. Встреча в субботу в 11:00.</p></html>
+33cf478302eb82ffc82788253400e19ea1598be362be8e4a9a3e0c0f68d17566
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Клуб «Вертикаль»</title>
+<style>body{max-width:640px;margin:12vh auto;font:20px/1.5 system-ui;color:#172532}h1{color:#1b6658}</style>
+<h1>Клуб «Вертикаль»</h1><h2>Скалодром</h2><p>Разминка и Трасса. Встреча в субботу в 11:00.</p></html>
+4–6. Node, ONBUILD, .dockerignore
+b7faebddcab5a2ddea6763270813967fc472c064d7cff18500f1ddbcde1dea3f
+{"club":"Клуб «Вертикаль»","task":"Разминка","mode":"production"}
+9dc644ed48e0a3b20b2a27152261d04f8584327632ee8335fe5073cd63413bf3
+{"club":"Клуб «Вертикаль»","task":"Разминка","mode":"development"}
+Child
+Dockerfile
+package-lock.json
+package.json
+server.js
+7. Контейнер данных и экспорт
+560e2ad6c01b806f089404e1a3d0af3acfcc781be1809fe760cc81e0b74194b7
+project=climb
+sha256:8673965d0a17667c5d3a457ba7efb573f3119ac4c796a23a5f84a20dacef9940
+Том не попал в export
+8. Link
+PONG
+9. Сети и псевдоним
+a343206a7b74cc70f80b7863a84c6d840f18818b30b38c2ff00775ab07aea560
+ea331837719ef080abf062840cf294abdab2a49348190e251706533843c75274
+climb-lab-5017-db 172.19.0.2/16
+PONG
+10. Том Redis
+climb-lab-5017-vol
+38a55404832d1aba917f432e2435d043becf1d3f2989a59ddf67b15bc654f9b8
+OK
+climb-lab-5017-restore
+climb-lab-5017-restore
+a296665ddd6f23952ff43cc4cd84a70c787ad6633300abefe1439f83547dcfb3
+GET club = climb
+appendonlydir
+dump.rdb
+OK

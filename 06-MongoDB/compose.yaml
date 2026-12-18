@@ -1,0 +1,16 @@
+name: climb-mongo
+services:
+  db:
+    image: mongo:8.0
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 8s
+      retries: 20
+  demo:
+    build: .
+    environment:
+      MONGODB_URI: mongodb://db:27017
+    depends_on:
+      db:
+        condition: service_healthy

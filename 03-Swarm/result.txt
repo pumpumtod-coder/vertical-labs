@@ -1,0 +1,57 @@
+study1 $ bash deploy.sh study1 study2 study3
+study1
+study2
+study3
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+Updating service climb_db (id: qtp6ldwmjghrf0f10bibowhyz)
+Updating service climb_web (id: l98khs1zof313wu6mrot5gmr5)
+ID             NAME        MODE         REPLICAS   IMAGE            PORTS
+qtp6ldwmjghr   climb_db    replicated   1/1        redis:7-alpine   
+l98khs1zof31   climb_web   replicated   3/3        climb-web:1      *:80->8000/tcp
+
+study1 $ bash check.sh
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+qz2893fq6x1cuynz9z11vfxjp *   study1     Ready     Active         Leader           29.1.3
+21ual1wdxnxzxk4r5rqj63doz     study2     Ready     Active                          29.1.3
+x7ysjpq4ii9qwdr5419u8m6pq     study3     Ready     Active                          29.1.3
+ID             NAME        MODE         REPLICAS   IMAGE            PORTS
+qtp6ldwmjghr   climb_db    replicated   1/1        redis:7-alpine   
+l98khs1zof31   climb_web   replicated   3/3        climb-web:1      *:80->8000/tcp
+climb_db.1 study1 Running 38 seconds ago 
+climb_web.1 study3 Running about a minute ago 
+climb_web.2 study2 Running about a minute ago 
+climb_web.3 study3 Running about a minute ago 
+{"project": "Клуб «Вертикаль»", "replica": "ec8433f07940", "visits": 2}
+{"project": "Клуб «Вертикаль»", "replica": "63a0714d2939", "visits": 3}
+{"project": "Клуб «Вертикаль»", "replica": "f5afde4ee2f6", "visits": 4}
+{"project": "Клуб «Вертикаль»", "replica": "ec8433f07940", "visits": 5}
+{"project": "Клуб «Вертикаль»", "replica": "63a0714d2939", "visits": 6}
+{"project": "Клуб «Вертикаль»", "replica": "f5afde4ee2f6", "visits": 7}
+
+study2 $ bash fail.sh
+Stopping 63a0714d2939
+63a0714d2939
+
+study1 $ curl -fsS --retry 4 --retry-all-errors http://127.0.0.1:80/
+{"project": "Клуб «Вертикаль»", "replica": "ec8433f07940", "visits": 8}
+study1 $ bash check.sh
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+qz2893fq6x1cuynz9z11vfxjp *   study1     Ready     Active         Leader           29.1.3
+21ual1wdxnxzxk4r5rqj63doz     study2     Ready     Active                          29.1.3
+x7ysjpq4ii9qwdr5419u8m6pq     study3     Ready     Active                          29.1.3
+ID             NAME        MODE         REPLICAS   IMAGE            PORTS
+qtp6ldwmjghr   climb_db    replicated   1/1        redis:7-alpine   
+l98khs1zof31   climb_web   replicated   3/3        climb-web:1      *:80->8000/tcp
+climb_db.1 study1 Running 49 seconds ago 
+climb_web.1 study3 Running about a minute ago 
+climb_web.2 study2 Running 7 seconds ago 
+climb_web.2 study2 Failed 9 seconds ago "task: non-zero exit (137)"
+climb_web.3 study3 Running about a minute ago 
+{"project": "Клуб «Вертикаль»", "replica": "57535428c267", "visits": 9}
+{"project": "Клуб «Вертикаль»", "replica": "f5afde4ee2f6", "visits": 10}
+{"project": "Клуб «Вертикаль»", "replica": "ec8433f07940", "visits": 11}
+{"project": "Клуб «Вертикаль»", "replica": "57535428c267", "visits": 12}
+{"project": "Клуб «Вертикаль»", "replica": "f5afde4ee2f6", "visits": 13}
+{"project": "Клуб «Вертикаль»", "replica": "ec8433f07940", "visits": 14}
+

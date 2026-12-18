@@ -1,0 +1,46 @@
+name: climb-site
+x-settings: &settings
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wp
+  WORDPRESS_DB_PASSWORD: climb-local
+  WORDPRESS_DB_NAME: wp
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: climb-local
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 4s
+      timeout: 8s
+      retries: 40
+  site:
+    image: wordpress:php8.3-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *settings
+    ports:
+      - "127.0.0.1:8310:80"
+    volumes:
+      - files:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/climb:ro
+  setup:
+    image: wordpress:cli
+    user: "33:33"
+    depends_on:
+      - site
+    environment: *settings
+    volumes:
+      - files:/var/www/html
+      - ./:/lab:ro
+      - ./theme:/var/www/html/wp-content/themes/climb:ro
+    entrypoint: ["sh","/lab/setup.sh"]
+volumes:
+  files:
+  data:

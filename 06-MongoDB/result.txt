@@ -1,0 +1,47 @@
+MongoDB 8.0.40 ping 1.0
+insert_many [{'name': 'Ребро', 'grade': 5}, {'name': 'Стена', 'grade': 6}, {'name': 'Арка', 'grade': 6}]
+find ['Стена', 'Арка']
+insert_one {'_id': ObjectId('6b245dfe4bcc4aa2d4cd39ca'), 'name': 'Эскиз', 'grade': 5}
+update_one {'_id': ObjectId('6b245dfe4bcc4aa2d4cd39ca'), 'name': 'Гребень', 'grade': 5}
+delete_one, find_one None
+delete_many 2 осталось 1
+ climb-mongo-db-1 copy shell.js to climb-mongo-db-1:/tmp/shell.js Copying
+ climb-mongo-db-1 copy shell.js to climb-mongo-db-1:/tmp/shell.js Copied
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b245e00386836efd2d05b62'),
+    '1': ObjectId('6b245e00386836efd2d05b63'),
+    '2': ObjectId('6b245e00386836efd2d05b64')
+  }
+}
+[
+  {
+    _id: ObjectId('6b245e00386836efd2d05b63'),
+    name: 'Стена',
+    grade: 6
+  },
+  {
+    _id: ObjectId('6b245e00386836efd2d05b64'),
+    name: 'Арка',
+    grade: 6
+  }
+]
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  deletedCount: 2
+}
+[
+  {
+    _id: ObjectId('6b245e00386836efd2d05b62'),
+    name: 'Гребень',
+    grade: 5
+  }
+]

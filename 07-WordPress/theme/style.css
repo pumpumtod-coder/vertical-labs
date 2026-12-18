@@ -1,0 +1,22 @@
+/*
+Theme Name: Клуб «Вертикаль»
+Version: 1.0
+*/
+*{box-sizing:border-box}body{margin:0 auto;width:min(1080px,92%);color:#24282b;font:17px/1.5 system-ui;--ink:#155343;--tint:#e8f4ef}
+header,nav ul,main{display:flex;justify-content:space-between;align-items:center}
+header{padding:22px 0;border-bottom:2px solid var(--ink);font-size:19px}
+a{color:var(--ink);text-decoration:none}a:hover{text-decoration:underline}
+nav ul{margin:0;gap:22px;list-style:none;padding:0}
+nav li{position:relative}nav li ul{position:absolute;background:white;min-width:165px;right:0;display:none;box-shadow:0 6px 16px #0002;z-index:5;padding:12px}
+li:hover>ul,li:focus-within>ul{display:block}
+main{align-items:flex-start;gap:6%;margin:34px 0}
+main>div{flex:1;min-width:0}aside{width:32%;background:var(--tint);padding:24px}
+aside a{display:block;padding:4px 0}
+h1,h2,h3{line-height:1.16;color:var(--ink);font-family:system-ui}
+h1{font-size:clamp(28px,4vw,48px);margin:0 0 16px}
+aside h2:first-child{margin-top:0}input,select{width:100%;font:inherit;padding:8px;border:1px solid #999;background:white}
+input[type=submit]{cursor:pointer;background:var(--ink);color:white;border:none}
+img,video,iframe,table{width:100%;height:auto;border:none}iframe{height:300px}table{border-collapse:collapse}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #bbb}th{background:var(--tint)}
+footer{padding:18px 0;border-top:1px solid var(--ink)}
+@media(max-width:750px){header,main{display:block}aside{width:auto;margin-top:24px}nav ul{margin-top:10px;font-size:16px;gap:8px}nav li ul{right:auto;left:0}}

@@ -1,0 +1,423 @@
+$ git init -b master
+Initialized empty Git repository in ./project/.git/
+$ git config user.name Student1
+$ git config user.email Student1@example.org
+$ git config core.autocrlf false
+$ git status --short
+?? my_first_file.txt
+$ git add -A
+$ git commit -m "Начало проекта «Клуб «Вертикаль»»"
+[master (root-commit) e8a0831] Начало проекта «Клуб «Вертикаль»»
+ 1 file changed, 1 insertion(+)
+ create mode 100644 my_first_file.txt
+$ git rev-parse HEAD
+e8a0831a055984bd284800f7bc8a7634551b5a69
+$ git add -A
+$ git commit -m "Вторая версия и новый файл"
+[master 8309657] Вторая версия и новый файл
+ 2 files changed, 4 insertions(+)
+ create mode 100644 my_second_file.txt
+$ git status --ignored --short
+?? .gitignore
+?? log/
+!! log/some.tmp
+!! temp/
+$ git add -A
+$ git commit -m "Исключить временные данные"
+[master 323e840] Исключить временные данные
+ 2 files changed, 3 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 log/main.html
+$ git add my_first_file.txt
+$ git diff --cached
+diff --git a/my_first_file.txt b/my_first_file.txt
+index 58d4c02..6fb8503 100644
+--- a/my_first_file.txt
++++ b/my_first_file.txt
+@@ -1,2 +1,3 @@
+ Клуб «Вертикаль»
+ test row
++row to index
+$ git diff
+diff --git a/my_first_file.txt b/my_first_file.txt
+index 6fb8503..cc66a91 100644
+--- a/my_first_file.txt
++++ b/my_first_file.txt
+@@ -1,3 +1,4 @@
+ Клуб «Вертикаль»
+ test row
+ row to index
++row no index
+$ git add -A
+$ git commit -m "Сохранить обе строки"
+[master d21c549] Сохранить обе строки
+ 1 file changed, 2 insertions(+)
+$ git rm my_first_file.txt
+rm 'my_first_file.txt'
+$ git add -A
+$ git commit -m "Удалить первый файл"
+[master 828f4b6] Удалить первый файл
+ 1 file changed, 4 deletions(-)
+ delete mode 100644 my_first_file.txt
+$ git mv my_second_file.txt my_first_file.txt
+$ git add -A
+$ git commit -m "Переименовать второй файл"
+[master c97368e] Переименовать второй файл
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename my_second_file.txt => my_first_file.txt (100%)
+$ git log -p -1
+commit c97368e77a2171e3b7250e3a94906d3e5086698e
+Author: Student1 <Student1@example.org>
+Date:   Fri Dec 18 01:02:29 2026 +0300
+
+    Переименовать второй файл
+
+diff --git a/my_second_file.txt b/my_first_file.txt
+similarity index 100%
+rename from my_second_file.txt
+rename to my_first_file.txt
+$ git branch first e8a0831a055984bd284800f7bc8a7634551b5a69
+$ git tag start e8a0831a055984bd284800f7bc8a7634551b5a69
+$ git add 1.txt
+$ git commit -m "add 1.txt file"
+[master 20c0ffa] add 1.txt file
+ 1 file changed, 1 insertion(+)
+ create mode 100644 1.txt
+$ git add 2.txt 3.txt
+$ git restore --staged 2.txt
+$ git status --short
+A  3.txt
+?? 2.txt
+$ git commit --amend -m "add 1.txt and 3.txt"
+[master ceceef9] add 1.txt and 3.txt
+ Date: Fri Dec 18 01:02:29 2026 +0300
+ 2 files changed, 2 insertions(+)
+ create mode 100644 1.txt
+ create mode 100644 3.txt
+$ git tag -a v0.01 -m "Клуб «Вертикаль»"
+$ git add -A
+$ git commit -m "Сохранить оставшийся файл отдельно"
+[master 06bf6aa] Сохранить оставшийся файл отдельно
+ 1 file changed, 1 insertion(+)
+ create mode 100644 2.txt
+$ git switch -c my_first_branch
+Switched to a new branch 'my_first_branch'
+$ git add -A
+$ git commit -m "Новый файл в my_first_branch"
+[my_first_branch a09268e] Новый файл в my_first_branch
+ 1 file changed, 1 insertion(+)
+ create mode 100644 in_branch.txt
+$ git switch master
+Switched to branch 'master'
+$ git switch -c new_branch
+Switched to a new branch 'new_branch'
+$ git add -A
+$ git commit -m "Дополнить 1.txt"
+[new_branch 9075fb0] Дополнить 1.txt
+ 1 file changed, 1 insertion(+)
+$ git switch master
+Switched to branch 'master'
+$ git merge --no-edit my_first_branch
+Updating 06bf6aa..a09268e
+Fast-forward
+ in_branch.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 in_branch.txt
+$ git branch -d my_first_branch
+Deleted branch my_first_branch (was a09268e).
+$ git merge --no-edit new_branch
+Merge made by the 'ort' strategy.
+ 1.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git branch -d new_branch
+Deleted branch new_branch (was 9075fb0).
+$ git branch branch_2
+$ git switch -c branch_1
+Switched to a new branch 'branch_1'
+$ git add -A
+$ git commit -m "First fix"
+[branch_1 4dbf55e] First fix
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+$ git switch branch_2
+Switched to branch 'branch_2'
+$ git add -A
+$ git commit -m "My fix"
+[branch_2 f06db00] My fix
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+$ git switch branch_1
+Switched to branch 'branch_1'
+$ git merge branch_2
+Auto-merging 1.txt
+CONFLICT (content): Merge conflict in 1.txt
+Auto-merging 3.txt
+CONFLICT (content): Merge conflict in 3.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU 1.txt
+UU 3.txt
+$ git add 1.txt
+$ git checkout --ours -- 3.txt
+$ git add -A
+$ git commit -m "Согласовать обе правки"
+[branch_1 557bcda] Согласовать обе правки
+$ git switch master
+Switched to branch 'master'
+$ git branch --merged
+  first
+* master
+$ git branch --no-merged
+  branch_1
+  branch_2
+$ git branch -d first
+Deleted branch first (was e8a0831).
+$ git merge --ff-only branch_1
+Updating b580bd6..557bcda
+Fast-forward
+ 1.txt | 4 ++--
+ 3.txt | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+$ git branch -d branch_1 branch_2
+Deleted branch branch_1 (was 557bcda).
+Deleted branch branch_2 (was f06db00).
+$ git switch -c work
+Switched to a new branch 'work'
+$ git add 1.txt
+$ git stash push -m "Клуб «Вертикаль»"
+Saved working directory and index state On work: Клуб «Вертикаль»
+$ git stash apply --index
+On branch work
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   1.txt
+$ git diff --cached
+diff --git a/1.txt b/1.txt
+index 54e307e..89c355c 100644
+--- a/1.txt
++++ b/1.txt
+@@ -1,2 +1,3 @@
+ fix in 1.txt
+ My fix in 1.txt
++Клуб «Вертикаль»
+$ git restore --staged --worktree 1.txt
+$ git stash branch draft
+Switched to a new branch 'draft'
+On branch draft
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   1.txt
+
+Dropped refs/stash@{0} (ee3ed36bb1cef1786f9b191be916e300046c9e21)
+$ git add -A
+$ git commit -m "Восстановить черновик"
+[draft b6d4dd5] Восстановить черновик
+ 1 file changed, 1 insertion(+)
+$ git switch master
+Switched to branch 'master'
+$ git branch -d work
+Deleted branch work (was 557bcda).
+$ git switch -c 1
+Switched to a new branch '1'
+$ git add -A
+$ git commit -m "Изменить описание в ветке 1"
+[1 fea428f] Изменить описание в ветке 1
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+ create mode 100644 extra.txt
+$ git add -A
+$ git commit -m "Проверка отката"
+[1 1057b1a] Проверка отката
+ 1 file changed, 1 insertion(+)
+ create mode 100644 typo.txt
+$ git revert --no-edit HEAD
+[1 d4abdc2] Revert "Проверка отката"
+ Date: Fri Dec 18 01:02:36 2026 +0300
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 typo.txt
+$ git switch master
+Switched to branch 'master'
+$ git add -A
+$ git commit -m "Изменить основное описание"
+[master a33a52c] Изменить основное описание
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+ create mode 100644 info.txt
+$ git merge 1
+Auto-merging my_first_file.txt
+CONFLICT (content): Merge conflict in my_first_file.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git diff
+diff --cc my_first_file.txt
+index bfef873,cfda8dd..0000000
+--- a/my_first_file.txt
++++ b/my_first_file.txt
+@@@ -1,3 -1,3 +1,8 @@@
+  Скалодром
+++<<<<<<< HEAD
+ +в плане
+ +проверка
+++=======
++ в разработке
++ заявка
+++>>>>>>> 1
+$ git add -A
+$ git commit -m "Объединить план с заявкой"
+[master 3f8c619] Объединить план с заявкой
+$ git switch draft
+Switched to branch 'draft'
+$ git rebase master
+Rebasing (1/1)Successfully rebased and updated refs/heads/draft.
+$ git switch master
+Switched to branch 'master'
+$ git merge --ff-only draft
+Updating 3f8c619..7216e66
+Fast-forward
+ 1.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git add -A
+$ git commit -m "Пробная фиксация"
+[master c6a6d67] Пробная фиксация
+ 1 file changed, 1 insertion(+)
+ create mode 100644 undo.txt
+$ git reset --soft HEAD~1
+$ git status --short
+A  undo.txt
+$ git reset --hard HEAD
+HEAD is now at 7216e66 Восстановить черновик
+$ git switch -c patches
+Switched to a new branch 'patches'
+$ git add -A
+$ git commit -m "Этап 1"
+[patches 0a0993e] Этап 1
+ 1 file changed, 1 insertion(+)
+ create mode 100644 step.txt
+$ git add -A
+$ git commit -m "Этап 2"
+[patches 88eb35f] Этап 2
+ 1 file changed, 1 insertion(+)
+$ git format-patch -2 -o ../mail
+../mail/0001-1.patch
+../mail/0002-2.patch
+$ git switch master
+Switched to branch 'master'
+$ git am ../mail/0001-1.patch ../mail/0002-2.patch
+Applying: Этап 1
+Applying: Этап 2
+$ git tag -n
+start           Начало проекта «Клуб «Вертикаль»»
+v0.01           Клуб «Вертикаль»
+$ git show --stat v0.01
+tag v0.01
+Tagger: Student1 <Student1@example.org>
+Date:   Fri Dec 18 01:02:29 2026 +0300
+
+Клуб «Вертикаль»
+
+commit ceceef94b0279dbfa237b563784348b0fa8fb618
+Author: Student1 <Student1@example.org>
+Date:   Fri Dec 18 01:02:29 2026 +0300
+
+    add 1.txt and 3.txt
+
+ 1.txt | 1 +
+ 3.txt | 1 +
+ 2 files changed, 2 insertions(+)
+$ git init --bare -b master ../origin.git
+Initialized empty Git repository in ./origin.git/
+$ git remote add origin ../origin.git
+$ git push -u origin master
+To ../origin.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+$ git clone ../origin.git ../peer
+Cloning into '../peer'...
+done.
+$ git config user.name Student2
+$ git config user.email Student2@example.org
+$ git config core.autocrlf false
+$ git add feedback.txt
+$ git commit -m "Отзыв из второго клона"
+[master 8f5e06d] Отзыв из второго клона
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feedback.txt
+$ git push
+To ./project/../origin.git
+   a71106d..8f5e06d  master -> master
+$ git pull --ff-only
+From ../origin
+   a71106d..8f5e06d  master     -> origin/master
+Updating a71106d..8f5e06d
+Fast-forward
+ feedback.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feedback.txt
+$ git log --all --graph --oneline --decorate
+* 8f5e06d (HEAD -> master, origin/master, origin/HEAD) Отзыв из второго клона
+* a71106d Этап 2
+* 6dd8baa Этап 1
+| * 88eb35f (patches) Этап 2
+| * 0a0993e Этап 1
+|/  
+* 7216e66 (draft) Восстановить черновик
+*   3f8c619 Объединить план с заявкой
+|\  
+| * d4abdc2 (1) Revert "Проверка отката"
+| * 1057b1a Проверка отката
+| * fea428f Изменить описание в ветке 1
+* | a33a52c Изменить основное описание
+|/  
+*   557bcda Согласовать обе правки
+|\  
+| * f06db00 My fix
+* | 4dbf55e First fix
+|/  
+*   b580bd6 Merge branch 'new_branch'
+|\  
+| * 9075fb0 Дополнить 1.txt
+* | a09268e Новый файл в my_first_branch
+|/  
+* 06bf6aa Сохранить оставшийся файл отдельно
+* ceceef9 (tag: v0.01) add 1.txt and 3.txt
+* c97368e Переименовать второй файл
+* 828f4b6 Удалить первый файл
+* d21c549 Сохранить обе строки
+* 323e840 Исключить временные данные
+* 8309657 Вторая версия и новый файл
+* e8a0831 (tag: start) Начало проекта «Клуб «Вертикаль»»
+$ git log --all --author=Student1 "--since=1 month ago" --oneline
+88eb35f Этап 2
+a71106d Этап 2
+6dd8baa Этап 1
+0a0993e Этап 1
+7216e66 Восстановить черновик
+3f8c619 Объединить план с заявкой
+d4abdc2 Revert "Проверка отката"
+a33a52c Изменить основное описание
+1057b1a Проверка отката
+fea428f Изменить описание в ветке 1
+557bcda Согласовать обе правки
+f06db00 My fix
+4dbf55e First fix
+b580bd6 Merge branch 'new_branch'
+a09268e Новый файл в my_first_branch
+9075fb0 Дополнить 1.txt
+06bf6aa Сохранить оставшийся файл отдельно
+ceceef9 add 1.txt and 3.txt
+c97368e Переименовать второй файл
+828f4b6 Удалить первый файл
+d21c549 Сохранить обе строки
+323e840 Исключить временные данные
+e8a0831 Начало проекта «Клуб «Вертикаль»»
+8309657 Вторая версия и новый файл
+$ git status --short --branch
+## master...origin/master
+$ git bundle create ../project.bundle --branches --tags HEAD
+$ git bundle verify ../project.bundle
+../project.bundle is okay
+The bundle contains these 7 refs:
+d4abdc2d29b01e0b358756d8654dba73b740ac22 refs/heads/1
+7216e6616028bc568c0469cbaf03d43d2bef895c refs/heads/draft
+8f5e06d9b8d32d56150566fd73381843f2fcb0b9 refs/heads/master
+88eb35fe6e26381c1b5bf176b8bcf21b48be381f refs/heads/patches
+e8a0831a055984bd284800f7bc8a7634551b5a69 refs/tags/start
+d1113f940eb3cd530f82a5249c54e55f2a5f9cc8 refs/tags/v0.01
+8f5e06d9b8d32d56150566fd73381843f2fcb0b9 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
